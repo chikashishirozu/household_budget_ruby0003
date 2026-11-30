@@ -1,0 +1,26 @@
+<% content_for :title, "ログイン" %>
+<div class="auth-card card">
+  <div class="card-body p-4">
+    <h1 class="h4 mb-4">ログイン</h1>
+
+    <%= form_with url: session_path do |form| %>
+      <div class="mb-3">
+        <%= form.label :email_address, "メールアドレス", class: "form-label" %>
+        <%= form.email_field :email_address, required: true, autofocus: true,
+              autocomplete: "username", value: params[:email_address], class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :password, "パスワード", class: "form-label" %>
+        <%= form.password_field :password, required: true, autocomplete: "current-password",
+              maxlength: 72, class: "form-control" %>
+      </div>
+
+      <%= form.submit "ログイン", class: "btn btn-primary w-100" %>
+    <% end %>
+
+    <hr>
+    <p class="mb-1"><%= link_to "パスワードをお忘れですか？", new_password_path %></p>
+    <p class="mb-0"><%= link_to "新規登録はこちら", new_registration_path %></p>
+  </div>
+</div>

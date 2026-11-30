@@ -1,0 +1,6 @@
+alice_food_goal:
+  user: alice
+  category: alice_food
+  monthly_limit: 10000
+  current_month: <%= Date.current.month %>
+  current_year: <%= Date.current.year %>

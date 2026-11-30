@@ -1,0 +1,22 @@
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/bootsnap-1.18.6/ext/bootsnap
+/home/hiroppy123/.rbenv/versions/3.4.4/bin/ruby extconf.rb
+checking for fdatasync() in unistd.h... yes
+checking for whether -D_GNU_SOURCE is accepted as CPPFLAGS... yes
+checking for whether -O3 is accepted as CFLAGS... yes
+checking for whether -std=c99 is accepted as CFLAGS... no
+creating Makefile
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/bootsnap-1.18.6/ext/bootsnap
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-y15dps sitelibdir\=./.gem.20261130-31115-y15dps clean
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/bootsnap-1.18.6/ext/bootsnap
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-y15dps sitelibdir\=./.gem.20261130-31115-y15dps
+compiling bootsnap.c
+linking shared-object bootsnap/bootsnap.so
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/bootsnap-1.18.6/ext/bootsnap
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-y15dps sitelibdir\=./.gem.20261130-31115-y15dps install
+/usr/bin/install -c -m 0755 bootsnap.so ./.gem.20261130-31115-y15dps/bootsnap
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/bootsnap-1.18.6/ext/bootsnap
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-y15dps sitelibdir\=./.gem.20261130-31115-y15dps clean

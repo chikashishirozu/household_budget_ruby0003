@@ -1,0 +1,11 @@
+<% content_for :title, "予算を追加" %>
+<div class="container mt-4" style="max-width: 640px;">
+  <h1 class="h3 mb-4">予算を追加</h1>
+  <% if @categories.empty? %>
+    <div class="alert alert-warning">
+      先にカテゴリを作成してください。<%= link_to "カテゴリを作成する", new_category_path %>
+    </div>
+  <% else %>
+    <%= render "form", budget_goal: @budget_goal, categories: @categories %>
+  <% end %>
+</div>

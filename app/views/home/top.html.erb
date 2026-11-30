@@ -1,0 +1,49 @@
+<!-- app/views/home/top.html.erb -->
+<div class="dashboard-container">
+  <h1>家計簿ダッシュボード</h1>
+  
+  <div class="stats-grid">
+    <div class="stat-card income">
+      <h3>今月の収入</h3>
+      <p class="amount">¥<%= number_with_delimiter(@current_month_income, delimiter: ',') %></p>
+    </div>
+    
+    <div class="stat-card expense">
+      <h3>今月の支出</h3>
+      <p class="amount">¥<%= number_with_delimiter(@current_month_expense, delimiter: ',') %></p>
+    </div>
+    
+    <div class="stat-card balance">
+      <h3>今月の収支</h3>
+      <p class="amount">¥<%= number_with_delimiter(@current_month_balance, delimiter: ',') %></p>
+    </div>
+    
+    <div class="stat-card achievement">
+      <h3>目標達成率</h3>
+      <p class="rate"><%= @achievement_rate %>%</p>
+    </div>
+  </div>
+  
+  <div class="chart-section">
+    <h3>月別推移</h3>
+    <div id="monthly-chart">
+      <p>チャートがここに表示されます</p>
+    </div>
+  </div>
+  
+  <div class="transactions-section">
+    <h3>最近の取引</h3>
+    <div class="transactions-list">
+      <% @recent_transactions.each do |transaction| %>
+        <div class="transaction-item">
+          <div class="transaction-type"><%= transaction[:type] %></div>
+          <div class="transaction-description"><%= transaction[:description] %></div>
+          <div class="transaction-amount <%= transaction[:category] %>">
+            <%= transaction[:amount] > 0 ? '+' : '' %>¥<%= number_with_delimiter(transaction[:amount], delimiter: ',') %>
+          </div>
+          <div class="transaction-date"><%= transaction[:date] %></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

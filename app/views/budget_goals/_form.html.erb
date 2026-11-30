@@ -1,0 +1,43 @@
+<%= form_with model: budget_goal, class: "budget-goal-form" do |form| %>
+  <% if budget_goal.errors.any? %>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        <% budget_goal.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :category_id, "カテゴリ", class: "form-label" %>
+    <%= form.collection_select :category_id, categories, :id, :name,
+          { prompt: "カテゴリを選択してください" }, { class: "form-select", required: true } %>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= form.label :current_year, "年", class: "form-label" %>
+      <%= form.number_field :current_year, min: 2000, max: 2999, step: 1, required: true, class: "form-control" %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= form.label :current_month, "月", class: "form-label" %>
+      <%= form.select :current_month, (1..12).map { |m| ["#{m}月", m] }, {}, { class: "form-select", required: true } %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :monthly_limit, "月の予算上限(円)", class: "form-label" %>
+    <%= form.number_field :monthly_limit, min: 1, step: 1, required: true, placeholder: "例: 50000", class: "form-control" %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :priority, "優先度", class: "form-label" %>
+    <%= form.select :priority, Category::PRIORITIES.map { |k, v| [v, k] }, {}, { class: "form-select" } %>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= form.submit "保存", class: "btn btn-primary" %>
+    <%= link_to "キャンセル", budget_goals_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

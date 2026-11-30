@@ -1,0 +1,18 @@
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+/home/hiroppy123/.rbenv/versions/3.4.4/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-yf2nfj sitelibdir\=./.gem.20261130-31115-yf2nfj clean
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-yf2nfj sitelibdir\=./.gem.20261130-31115-yf2nfj
+compiling cparse.c
+linking shared-object racc/cparse.so
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-yf2nfj sitelibdir\=./.gem.20261130-31115-yf2nfj install
+/usr/bin/install -c -m 0755 cparse.so ./.gem.20261130-31115-yf2nfj/racc
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-yf2nfj sitelibdir\=./.gem.20261130-31115-yf2nfj clean

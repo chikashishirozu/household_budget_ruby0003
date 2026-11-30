@@ -1,0 +1,51 @@
+<% content_for :title, "#{@year}年の収支レポート" %>
+<div class="container mt-4" style="max-width: 1000px;">
+  <div class="text-center mb-4">
+    <h1 class="h2"><%= @year %>年の収支レポート</h1>
+    <div class="btn-group mt-2">
+      <%= link_to "← #{@year - 1}年", reports_annual_path(year: @year - 1), class: "btn btn-outline-primary" %>
+      <%= link_to "今年", reports_annual_path, class: "btn btn-outline-secondary" %>
+      <%= link_to "#{@year + 1}年 →", reports_annual_path(year: @year + 1), class: "btn btn-outline-primary" %>
+    </div>
+  </div>
+
+  <div class="row mb-4 text-center">
+    <div class="col-md-4"><div class="card text-white bg-success"><div class="card-body">
+      <h5>年間収入</h5><p class="display-6 mb-0">¥<%= number_with_delimiter(@total_income.to_i) %></p>
+    </div></div></div>
+    <div class="col-md-4"><div class="card text-white bg-danger"><div class="card-body">
+      <h5>年間支出</h5><p class="display-6 mb-0">¥<%= number_with_delimiter(@total_expense.to_i) %></p>
+    </div></div></div>
+    <div class="col-md-4"><div class="card <%= @total_savings >= 0 ? 'bg-info text-white' : 'bg-warning' %>"><div class="card-body">
+      <h5>年間収支</h5><p class="display-6 mb-0">¥<%= number_with_delimiter(@total_savings.to_i) %></p>
+    </div></div></div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0">月別の収入と支出</h5></div>
+    <div class="card-body">
+      <%= column_chart [
+            { name: "収入", data: @monthly_summaries.map { |s| [s[:month_name], s[:income].to_i] } },
+            { name: "支出", data: @monthly_summaries.map { |s| [s[:month_name], s[:expense].to_i] } }
+          ], colors: ["#198754", "#dc3545"] %>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead class="table-light">
+        <tr><th>月</th><th class="text-end">収入</th><th class="text-end">支出</th><th class="text-end">収支</th></tr>
+      </thead>
+      <tbody>
+        <% @monthly_summaries.each do |s| %>
+          <tr>
+            <td><%= link_to s[:month_name], reports_monthly_path(year: @year, month: s[:month]) %></td>
+            <td class="text-end">¥<%= number_with_delimiter(s[:income].to_i) %></td>
+            <td class="text-end">¥<%= number_with_delimiter(s[:expense].to_i) %></td>
+            <td class="text-end <%= 'text-danger' if s[:balance] < 0 %>">¥<%= number_with_delimiter(s[:balance].to_i) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

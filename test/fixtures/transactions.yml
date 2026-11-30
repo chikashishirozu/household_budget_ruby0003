@@ -1,0 +1,23 @@
+alice_lunch:
+  user: alice
+  category: alice_food
+  amount: 1200
+  transaction_type: expense
+  description: ランチ
+  transaction_date: <%= Date.current %>
+
+alice_pay:
+  user: alice
+  category: alice_salary
+  amount: 250000
+  transaction_type: income
+  description: 月給
+  transaction_date: <%= Date.current %>
+
+bob_lunch:
+  user: bob
+  category: bob_food
+  amount: 999
+  transaction_type: expense
+  description: ボブのランチ
+  transaction_date: <%= Date.current %>

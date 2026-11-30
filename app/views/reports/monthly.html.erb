@@ -1,0 +1,142 @@
+<!-- app/views/reports/monthly.html.erb -->
+<div class="container report-container">
+  <div class="report-header text-center mb-5">
+    <h1 class="display-4">
+      <%= @year %>年<%= @month %>月の収支レポート
+    </h1>
+    
+    <!-- 月選択ナビゲーション -->
+    <% prev_d = @date.prev_month %>
+    <% next_d = @date.next_month %>
+    <div class="month-navigation btn-group mt-3">
+      <%= link_to "← 前月", reports_monthly_path(year: prev_d.year, month: prev_d.month),
+          class: "btn btn-outline-primary" %>
+
+      <%= link_to "今月", reports_monthly_path, class: "btn btn-outline-secondary" %>
+
+      <%= link_to "次月 →", reports_monthly_path(year: next_d.year, month: next_d.month),
+          class: "btn btn-outline-primary" %>
+    </div>
+  </div>
+
+  <!-- サマリーカード -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card text-white bg-success h-100">
+        <div class="card-body">
+          <h5 class="card-title">収入</h5>
+          <p class="card-text display-6">
+            <%= number_to_currency(@summary[:income], unit: "¥", precision: 0) %>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card text-white bg-danger h-100">
+        <div class="card-body">
+          <h5 class="card-title">支出</h5>
+          <p class="card-text display-6">
+            <%= number_to_currency(@summary[:expense], unit: "¥", precision: 0) %>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card h-100 <%= @summary[:balance] >= 0 ? 'bg-info text-white' : 'bg-warning' %>">
+        <div class="card-body">
+          <h5 class="card-title">収支</h5>
+          <p class="card-text display-6">
+            <%= number_to_currency(@summary[:balance], unit: "¥", precision: 0) %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- カテゴリー別支出グラフ -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5>カテゴリー別支出</h5>
+    </div>
+    <div class="card-body">
+      <% if @expense_by_category.any? %>
+        <%= column_chart @expense_by_category,
+                         colors: ['#dc3545'],
+                         library: { title: { text: '円' } } %>
+      <% else %>
+        <p class="text-muted mb-0">表示するデータがありません</p>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- 取引一覧テーブル -->
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">取引明細</h5>
+      <span class="badge bg-primary">
+        合計 <%= @transactions.size %> 件
+      </span>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>日付</th>
+            <th>カテゴリ</th>
+            <th>内容</th>
+            <th class="text-end">金額</th>
+            <th>種別</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @transactions.recent.each do |transaction| %>
+            <tr class="<%= transaction.income? ? 'table-success' : 'table-danger' %>">
+              <td><%= transaction.transaction_date.strftime('%m/%d') %></td>
+              <td><%= transaction.category&.name || '未分類' %></td>
+              <td><%= transaction.description %></td>
+              <td class="text-end fw-bold">
+                <%= number_to_currency(transaction.amount, unit: "¥", precision: 0) %>
+              </td>
+              <td>
+                <span class="badge <%= transaction.income? ? 'bg-success' : 'bg-danger' %>">
+                  <%= transaction.transaction_type == 'income' ? '収入' : '支出' %>
+                </span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+  .report-container {
+    max-width: 1200px;
+    margin-top: 2rem;
+    margin-bottom: 4rem;
+  }
+  
+  .report-header {
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+  }
+  
+  .month-navigation {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  .card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+    margin-bottom: 1.5rem;
+    border: none;
+  }
+  
+  .table th {
+    white-space: nowrap;
+  }
+</style>

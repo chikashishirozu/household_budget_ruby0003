@@ -1,0 +1,35 @@
+<% content_for :title, "取引の詳細" %>
+<div class="container mt-4" style="max-width: 640px;">
+  <div class="card">
+    <div class="card-header"><h1 class="h4 mb-0">取引の詳細</h1></div>
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-4">日付</dt>
+        <dd class="col-sm-8"><%= @transaction.transaction_date.strftime("%Y/%m/%d") %></dd>
+
+        <dt class="col-sm-4">種別</dt>
+        <dd class="col-sm-8"><%= @transaction.income? ? "収入" : "支出" %></dd>
+
+        <dt class="col-sm-4">カテゴリ</dt>
+        <dd class="col-sm-8"><%= @transaction.category.name %></dd>
+
+        <dt class="col-sm-4">内容</dt>
+        <dd class="col-sm-8"><%= @transaction.description %></dd>
+
+        <dt class="col-sm-4">金額</dt>
+        <dd class="col-sm-8"><strong>¥<%= number_with_delimiter(@transaction.amount.to_i) %></strong></dd>
+
+        <% if @transaction.payment_method.present? %>
+          <dt class="col-sm-4">支払い方法</dt>
+          <dd class="col-sm-8"><%= @transaction.payment_method %></dd>
+        <% end %>
+      </dl>
+    </div>
+    <div class="card-footer d-flex gap-2">
+      <%= link_to "編集", edit_transaction_path(@transaction), class: "btn btn-primary" %>
+      <%= link_to "削除", transaction_path(@transaction), class: "btn btn-outline-danger",
+            data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+      <%= link_to "一覧に戻る", transactions_path, class: "btn btn-secondary ms-auto" %>
+    </div>
+  </div>
+</div>

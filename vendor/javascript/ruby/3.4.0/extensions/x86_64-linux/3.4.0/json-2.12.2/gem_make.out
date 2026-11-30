@@ -1,0 +1,23 @@
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/json-2.12.2/ext/json/ext/parser
+/home/hiroppy123/.rbenv/versions/3.4.4/bin/ruby extconf.rb
+checking for rb_enc_interned_str() in ruby.h... yes
+checking for rb_hash_new_capa() in ruby.h... yes
+checking for rb_hash_bulk_insert() in ruby.h... yes
+checking for strnlen() in string.h... yes
+checking for whether -std=c99 is accepted as CFLAGS... no
+creating Makefile
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/json-2.12.2/ext/json/ext/parser
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-7k9w6d sitelibdir\=./.gem.20261130-31115-7k9w6d clean
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/json-2.12.2/ext/json/ext/parser
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-7k9w6d sitelibdir\=./.gem.20261130-31115-7k9w6d
+compiling parser.c
+linking shared-object json/ext/parser.so
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/json-2.12.2/ext/json/ext/parser
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-7k9w6d sitelibdir\=./.gem.20261130-31115-7k9w6d install
+/usr/bin/install -c -m 0755 parser.so ./.gem.20261130-31115-7k9w6d/json/ext
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/json-2.12.2/ext/json/ext/parser
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-7k9w6d sitelibdir\=./.gem.20261130-31115-7k9w6d clean

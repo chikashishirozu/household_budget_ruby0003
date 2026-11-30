@@ -1,0 +1,328 @@
+<% content_for :title, "カテゴリー一覧" %>
+<div class="categories-index">
+  <div class="page-header">
+    <h1 class="page-title">カテゴリー一覧</h1>
+    <%= link_to "新しいカテゴリーを作成", new_category_path, class: "btn btn-primary" %>
+  </div>
+
+  <div class="filter-section">
+    <%= form_with url: categories_path, method: :get, local: true, class: "filter-form" do |form| %>
+      <div class="filter-row">
+        <div class="filter-group">
+          <%= form.select :category_type,
+              options_for_select([
+                ['すべて', ''],
+                ['食費', 'food'],
+                ['住居費', 'housing'],
+                ['交通費', 'transportation'],
+                ['娯楽費', 'entertainment'],
+                ['緊急資金', 'emergency'],
+                ['その他', 'other']
+              ], params[:category_type]),
+              {},
+              { class: "form-control" } %>
+        </div>
+        
+        <div class="filter-group">
+          <%= form.select :status,
+              options_for_select([
+                ['すべて', ''],
+                ['アクティブ', 'active'],
+                ['非アクティブ', 'inactive']
+              ], params[:status]),
+              {},
+              { class: "form-control" } %>
+        </div>
+        
+        <div class="filter-actions">
+          <%= form.submit "絞り込み", class: "btn btn-outline" %>
+          <%= link_to "リセット", categories_path, class: "btn btn-light" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="categories-grid">
+    <% if @categories.any? %>
+      <% @categories.each do |category| %>
+        <div class="category-card">
+          <div class="card-header">
+            <h3 class="category-name">
+              <%= link_to category.name, category_path(category), class: "category-link" %>
+            </h3>
+            <span class="category-type-badge category-<%= category.category_type %>">
+              <%= Category::CATEGORY_TYPES[category.category_type] || category.category_type %>
+            </span>
+          </div>
+          
+          <div class="card-body">
+            <% if category.description.present? %>
+              <p class="category-description"><%= truncate(category.description, length: 100) %></p>
+            <% end %>
+            
+            <div class="category-meta">
+              <div class="meta-item">
+                <span class="meta-label">優先度:</span>
+                <span class="priority-badge priority-<%= category.priority %>">
+                  <%= Category::PRIORITIES[category.priority] || category.priority %>
+                </span>
+              </div>
+              
+              <% if category.budget_amount.present? %>
+                <div class="meta-item">
+                  <span class="meta-label">月間予算:</span>
+                  <span class="budget-amount">¥<%= number_with_delimiter(category.budget_amount) %></span>
+                </div>
+              <% end %>
+              
+              <div class="meta-item">
+                <span class="meta-label">ステータス:</span>
+                <span class="status-badge <%= category.is_active? ? 'active' : 'inactive' %>">
+                  <%= category.is_active? ? 'アクティブ' : '非アクティブ' %>
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-footer">
+            <div class="card-actions">
+              <%= link_to "詳細", category_path(category), class: "btn btn-sm btn-outline" %>
+              <%= link_to "編集", edit_category_path(category), class: "btn btn-sm btn-primary" %>
+              <%= link_to "削除", category_path(category), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" },
+                  class: "btn btn-sm btn-danger" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="empty-state">
+        <div class="empty-icon">📂</div>
+        <h3 class="empty-title">カテゴリーがありません</h3>
+        <p class="empty-description">まずは新しいカテゴリーを作成してみましょう。</p>
+        <%= link_to "新しいカテゴリーを作成", new_category_path, class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<style>
+
+// app/assets/stylesheets/categories.scss に追加
+.categories-index {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-section {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.filter-form {
+  margin: 0;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 15px;
+  align-items: end;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.category-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+}
+
+.card-header {
+  padding: 20px 20px 15px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.category-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.category-link {
+  color: #333;
+  text-decoration: none;
+  
+  &:hover {
+    color: #007bff;
+  }
+}
+
+.category-type-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  
+  &.category-food { background: #e8f5e8; color: #2d5a2d; }
+  &.category-housing { background: #e8f0ff; color: #1a3d7a; }
+  &.category-transportation { background: #fff3e0; color: #bf6000; }
+  &.category-entertainment { background: #fce4ec; color: #ad1457; }
+  &.category-emergency { background: #ffebee; color: #c62828; }
+  &.category-other { background: #f5f5f5; color: #666; }
+}
+
+.card-body {
+  padding: 15px 20px;
+}
+
+.category-description {
+  color: #666;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.category-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meta-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.meta-label {
+  color: #666;
+  font-weight: 500;
+}
+
+.priority-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  
+  &.priority-high { background: #ffebee; color: #c62828; }
+  &.priority-medium { background: #fff3e0; color: #bf6000; }
+  &.priority-low { background: #e8f5e8; color: #2d5a2d; }
+}
+
+.budget-amount {
+  font-weight: bold;
+  color: #007bff;
+}
+
+.status-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  
+  &.active { background: #e8f5e8; color: #2d5a2d; }
+  &.inactive { background: #f5f5f5; color: #666; }
+}
+
+.card-footer {
+  padding: 15px 20px;
+  background: #f8f9fa;
+  border-top: 1px solid #f0f0f0;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn-light {
+  background: #f8f9fa;
+  color: #666;
+  border: 1px solid #dee2e6;
+  
+  &:hover {
+    background: #e2e6ea;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  grid-column: 1 / -1;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.empty-title {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.empty-description {
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+</style>

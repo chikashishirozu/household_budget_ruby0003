@@ -1,0 +1,19 @@
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/debug-1.11.0/ext/debug
+/home/hiroppy123/.rbenv/versions/3.4.4/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/debug-1.11.0/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-gf1ejh sitelibdir\=./.gem.20261130-31115-gf1ejh clean
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/debug-1.11.0/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-gf1ejh sitelibdir\=./.gem.20261130-31115-gf1ejh
+compiling debug.c
+compiling iseq_collector.c
+linking shared-object debug/debug.so
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/debug-1.11.0/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-gf1ejh sitelibdir\=./.gem.20261130-31115-gf1ejh install
+/usr/bin/install -c -m 0755 debug.so ./.gem.20261130-31115-gf1ejh/debug
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/debug-1.11.0/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-gf1ejh sitelibdir\=./.gem.20261130-31115-gf1ejh clean

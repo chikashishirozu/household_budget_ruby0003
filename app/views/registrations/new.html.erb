@@ -1,0 +1,41 @@
+<% content_for :title, "新規登録" %>
+<div class="auth-card card">
+  <div class="card-body p-4">
+    <h1 class="h4 mb-4">新規登録</h1>
+
+    <%= form_with model: @user, url: registration_path do |form| %>
+      <% if @user.errors.any? %>
+        <div class="alert alert-danger">
+          <ul class="mb-0">
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= form.label :email_address, "メールアドレス", class: "form-label" %>
+        <%= form.email_field :email_address, required: true, autofocus: true,
+              autocomplete: "username", class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :password, "パスワード(12文字以上)", class: "form-label" %>
+        <%= form.password_field :password, required: true, minlength: 12, maxlength: 72,
+              autocomplete: "new-password", class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :password_confirmation, "パスワード(確認)", class: "form-label" %>
+        <%= form.password_field :password_confirmation, required: true, minlength: 12, maxlength: 72,
+              autocomplete: "new-password", class: "form-control" %>
+      </div>
+
+      <%= form.submit "登録する", class: "btn btn-primary w-100" %>
+    <% end %>
+
+    <hr>
+    <p class="mb-0"><%= link_to "ログインはこちら", new_session_path %></p>
+  </div>
+</div>

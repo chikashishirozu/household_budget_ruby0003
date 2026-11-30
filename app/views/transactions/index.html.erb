@@ -1,0 +1,229 @@
+<% content_for :title, "家計簿管理" %>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h3 mb-0">
+          <i class="fas fa-wallet me-2"></i>取引履歴
+        </h2>
+        <%= link_to "新規取引を追加", new_transaction_path, 
+            class: "btn btn-primary" %>
+      </div>
+
+      <!-- フィルター機能 -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h6 class="mb-0">
+            <i class="fas fa-filter me-2"></i>フィルター
+          </h6>
+        </div>
+        <div class="card-body">
+          <%= form_with url: transactions_path, method: :get, local: true, class: "row g-3" do |form| %>
+            <div class="col-md-3">
+              <%= form.select :category_id, 
+                  options_from_collection_for_select(@categories, :id, :name, params[:category_id]), 
+                  { prompt: "カテゴリを選択" }, 
+                  { class: "form-select" } %>
+            </div>
+            <div class="col-md-3">
+              <%= form.date_field :start_date, 
+                  value: params[:start_date], 
+                  class: "form-control", 
+                  placeholder: "開始日" %>
+            </div>
+            <div class="col-md-3">
+              <%= form.date_field :end_date, 
+                  value: params[:end_date], 
+                  class: "form-control", 
+                  placeholder: "終了日" %>
+            </div>
+            <div class="col-md-3">
+              <div class="d-flex gap-2">
+                <%= form.submit "検索", class: "btn btn-outline-primary" %>
+                <%= link_to "リセット", transactions_path, class: "btn btn-outline-secondary" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- 統計情報 -->
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="card text-white bg-success">
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <h6 class="card-title">収入</h6>
+                  <h4 class="mb-0">
+                    ¥<%= number_with_delimiter(@transactions.where(transaction_type: 'income').sum(:amount)) %>
+                  </h4>
+                </div>
+                <div class="align-self-center">
+                  <i class="fas fa-arrow-up fa-2x"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-white bg-danger">
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <h6 class="card-title">支出</h6>
+                  <h4 class="mb-0">
+                    ¥<%= number_with_delimiter(@transactions.where(transaction_type: 'expense').sum(:amount)) %>
+                  </h4>
+                </div>
+                <div class="align-self-center">
+                  <i class="fas fa-arrow-down fa-2x"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-white bg-info">
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <h6 class="card-title">残高</h6>
+                  <h4 class="mb-0">
+                    ¥<%= number_with_delimiter(
+                      @transactions.where(transaction_type: 'income').sum(:amount) - 
+                      @transactions.where(transaction_type: 'expense').sum(:amount)
+                    ) %>
+                  </h4>
+                </div>
+                <div class="align-self-center">
+                  <i class="fas fa-balance-scale fa-2x"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 取引一覧テーブル -->
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h6 class="mb-0">取引一覧 (<%= @transactions.total_count %>件)</h6>
+          <small class="text-muted">
+            <%= page_entries_info @transactions, entry_name: '取引' %>
+          </small>
+        </div>
+        <div class="card-body p-0">
+          <% if @transactions.any? %>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>日付</th>
+                    <th>種類</th>
+                    <th>カテゴリ</th>
+                    <th>説明</th>
+                    <th class="text-end">金額</th>
+                    <th class="text-center">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @transactions.each do |transaction| %>
+                    <tr>
+                      <td>
+                        <small class="text-muted">
+                          <%= transaction.transaction_date.strftime("%Y/%m/%d") %>
+                        </small>
+                      </td>
+                      <td>
+                        <% if transaction.transaction_type == 'income' %>
+                          <span class="badge bg-success">
+                            <i class="fas fa-plus me-1"></i>収入
+                          </span>
+                        <% else %>
+                          <span class="badge bg-danger">
+                            <i class="fas fa-minus me-1"></i>支出
+                          </span>
+                        <% end %>
+                      </td>
+                      <td>
+                        <span class="badge bg-secondary">
+                          <%= transaction.category&.name || "未分類" %>
+                        </span>
+                      </td>
+                      <td>
+                        <%= truncate(transaction.description, length: 30) %>
+                      </td>
+                      <td class="text-end">
+                        <strong class="<%= transaction.transaction_type == 'income' ? 'text-success' : 'text-danger' %>">
+                          <%= transaction.transaction_type == 'income' ? '+' : '-' %>¥<%= number_with_delimiter(transaction.amount) %>
+                        </strong>
+                      </td>
+                      <td class="text-center">
+                        <div class="btn-group btn-group-sm" role="group">
+                          <%= link_to transaction_path(transaction), 
+                              class: "btn btn-outline-info btn-sm", 
+                              title: "詳細" do %>
+                            <i class="fas fa-eye"></i>
+                          <% end %>
+                          <%= link_to edit_transaction_path(transaction), 
+                              class: "btn btn-outline-warning btn-sm", 
+                              title: "編集" do %>
+                            <i class="fas fa-edit"></i>
+                          <% end %>
+                          <%= link_to transaction_path(transaction), 
+                              data: { 
+                                turbo_method: :delete,
+                                turbo_confirm: "本当に削除しますか？"
+                              },
+                              class: "btn btn-outline-danger btn-sm", 
+                              title: "削除" do %>
+                            <i class="fas fa-trash"></i>
+                          <% end %>
+                        </div>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          <% else %>
+            <div class="text-center py-5">
+              <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+              <h5 class="text-muted">取引データがありません</h5>
+              <p class="text-muted">新しい取引を追加してください。</p>
+              <%= link_to "取引を追加", new_transaction_path, class: "btn btn-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- ページネーション -->
+      <% if @transactions.respond_to?(:current_page) %>
+        <div class="d-flex justify-content-center mt-4">
+          <%= paginate @transactions %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<!-- 削除確認モーダル -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteModalLabel">取引の削除</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        この取引を削除してもよろしいですか？この操作は取り消せません。
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">キャンセル</button>
+        <button type="button" class="btn btn-danger">削除</button>
+      </div>
+    </div>
+  </div>
+</div>

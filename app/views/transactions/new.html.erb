@@ -1,0 +1,276 @@
+<% content_for :title, (@transaction.new_record? ? "新しい取引を追加" : "取引を編集") %>
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="mb-0">
+            <i class="fas fa-plus-circle me-2"></i>
+            <%= @transaction.new_record? ? "新しい取引を追加" : "取引を編集" %>
+          </h3>
+        </div>
+        <div class="card-body">
+          <%= form_with model: @transaction, local: true, class: "needs-validation", novalidate: true do |form| %>
+            <% if @transaction.errors.any? %>
+              <div class="alert alert-danger" role="alert">
+                <h5 class="alert-heading">
+                  <i class="fas fa-exclamation-triangle me-2"></i>
+                  エラーが発生しました
+                </h5>
+                <ul class="mb-0">
+                  <% @transaction.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="row">
+              <!-- 取引種別 -->
+              <div class="col-md-6 mb-3">
+                <%= form.label :transaction_type, "取引種別", class: "form-label" %>
+                <%= form.select :transaction_type, 
+                    options_for_select([
+                      ['収入', 'income'],
+                      ['支出', 'expense']
+                    ], @transaction.transaction_type), 
+                    { prompt: '選択してください' },
+                    { class: "form-select", required: true, id: "transaction_type_select" } %>
+                <div class="invalid-feedback">
+                  取引種別を選択してください。
+                </div>
+              </div>
+
+              <!-- 金額 -->
+              <div class="col-md-6 mb-3">
+                <%= form.label :amount, "金額", class: "form-label" %>
+                <div class="input-group">
+                  <span class="input-group-text">¥</span>
+                  <%= form.number_field :amount, 
+                      class: "form-control", 
+                      placeholder: "0", 
+                      min: 1,
+                      step: 1,
+                      required: true %>
+                  <div class="invalid-feedback">
+                    金額を入力してください。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <!-- カテゴリ -->
+              <div class="col-md-6 mb-3">
+                <%= form.label :category_id, "カテゴリ", class: "form-label" %>
+                <%= form.collection_select :category_id, 
+                    @categories, :id, :name,
+                    { prompt: 'カテゴリを選択' },
+                    { class: "form-select", required: true } %>
+                <div class="invalid-feedback">
+                  カテゴリを選択してください。
+                </div>
+              </div>
+
+              <!-- 日付 -->
+              <div class="col-md-6 mb-3">
+                <%= form.label :transaction_date, "取引日", class: "form-label" %>
+                <%= form.date_field :transaction_date, 
+                    class: "form-control", 
+                    value: @transaction.transaction_date || Date.current,
+                    required: true %>
+                <div class="invalid-feedback">
+                  取引日を入力してください。
+                </div>
+              </div>
+            </div>
+
+            <!-- 説明 -->
+            <div class="mb-3">
+              <%= form.label :description, "説明", class: "form-label" %>
+              <%= form.text_area :description, 
+                  class: "form-control", 
+                  rows: 3,
+                  placeholder: "取引の詳細を入力してください（任意）",
+                  maxlength: 500 %>
+              <div class="form-text">
+                最大500文字まで入力できます。
+              </div>
+            </div>
+
+            <!-- 支払い方法 -->
+            <div class="mb-4">
+              <%= form.label :payment_method, "支払い方法", class: "form-label" %>
+              <%= form.select :payment_method,
+                  options_for_select([
+                    ['現金', 'cash'],
+                    ['クレジットカード', 'credit_card'],
+                    ['デビットカード', 'debit_card'],
+                    ['銀行振込', 'bank_transfer'],
+                    ['電子マネー', 'electronic_money'],
+                    ['その他', 'other']
+                  ], @transaction.payment_method),
+                  { prompt: '選択してください' },
+                  { class: "form-select" } %>
+            </div>
+
+            <!-- ボタン -->
+            <div class="d-flex justify-content-between">
+              <%= link_to transactions_path, class: "btn btn-secondary" do %>
+                <i class="fas fa-arrow-left me-2"></i>
+                戻る
+              <% end %>
+              
+              <div>
+                <%= form.submit "保存", class: "btn btn-success me-2" do %>
+                  <i class="fas fa-save me-2"></i>
+                  保存
+                <% end %>
+                
+                <%= form.submit "保存して続けて追加", name: "continue", class: "btn btn-primary" do %>
+                  <i class="fas fa-plus me-2"></i>
+                  保存して続けて追加
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript for form validation and UX improvements -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Bootstrap form validation
+  const forms = document.querySelectorAll('.needs-validation');
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    });
+  });
+
+  // Transaction type color coding
+  const typeSelect = document.getElementById('transaction_type_select');
+  if (typeSelect) {
+    typeSelect.addEventListener('change', function() {
+      const card = document.querySelector('.card');
+      card.classList.remove('border-success', 'border-danger');
+      
+      if (this.value === 'income') {
+        card.classList.add('border-success');
+      } else if (this.value === 'expense') {
+        card.classList.add('border-danger');
+      }
+    });
+  }
+
+  // Amount formatting
+  const amountField = document.querySelector('input[name="transaction[amount]"]');
+  if (amountField) {
+    amountField.addEventListener('blur', function() {
+      if (this.value) {
+        const value = parseInt(this.value);
+        if (!isNaN(value)) {
+          this.value = value.toLocaleString('ja-JP');
+        }
+      }
+    });
+    
+    amountField.addEventListener('focus', function() {
+      this.value = this.value.replace(/,/g, '');
+    });
+  }
+
+  // Auto-save draft (optional feature)
+  const form = document.querySelector('form');
+  if (form) {
+    const inputs = form.querySelectorAll('input, select, textarea');
+    inputs.forEach(input => {
+      input.addEventListener('change', function() {
+        // Save form data to localStorage for recovery
+        const formData = new FormData(form);
+        const data = {};
+        for (let [key, value] of formData.entries()) {
+          data[key] = value;
+        }
+        localStorage.setItem('transaction_draft', JSON.stringify(data));
+      });
+    });
+
+    // Load draft on page load
+    const draft = localStorage.getItem('transaction_draft');
+    if (draft) {
+      try {
+        const data = JSON.parse(draft);
+        Object.keys(data).forEach(key => {
+          const field = form.querySelector(`[name="${key}"]`);
+          if (field && !field.value) {
+            field.value = data[key];
+          }
+        });
+      } catch (e) {
+        console.log('Failed to load draft:', e);
+      }
+    }
+
+    // Clear draft on successful submit
+    form.addEventListener('submit', function() {
+      setTimeout(() => {
+        localStorage.removeItem('transaction_draft');
+      }, 1000);
+    });
+  }
+});
+</script>
+
+<style>
+.card.border-success {
+  border-color: #28a745 !important;
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.card.border-danger {
+  border-color: #dc3545 !important;  
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.input-group .form-control:focus {
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.btn-success:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+@media (max-width: 768px) {
+  .d-flex.justify-content-between {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .d-flex.justify-content-between > div {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+</style>

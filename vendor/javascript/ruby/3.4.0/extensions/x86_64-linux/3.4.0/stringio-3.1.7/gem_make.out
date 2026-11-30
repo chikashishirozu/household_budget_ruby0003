@@ -1,0 +1,19 @@
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/stringio-3.1.7/ext/stringio
+/home/hiroppy123/.rbenv/versions/3.4.4/bin/ruby extconf.rb
+checking for rb_io_mode_t in ruby/io.h... no
+creating Makefile
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/stringio-3.1.7/ext/stringio
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-kjmiia sitelibdir\=./.gem.20261130-31115-kjmiia clean
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/stringio-3.1.7/ext/stringio
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-kjmiia sitelibdir\=./.gem.20261130-31115-kjmiia
+compiling stringio.c
+linking shared-object stringio.so
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/stringio-3.1.7/ext/stringio
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-kjmiia sitelibdir\=./.gem.20261130-31115-kjmiia install
+/usr/bin/install -c -m 0755 stringio.so ./.gem.20261130-31115-kjmiia
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/stringio-3.1.7/ext/stringio
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-kjmiia sitelibdir\=./.gem.20261130-31115-kjmiia clean

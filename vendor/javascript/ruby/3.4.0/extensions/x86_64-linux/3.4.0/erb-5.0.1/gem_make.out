@@ -1,0 +1,18 @@
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/erb-5.0.1/ext/erb/escape
+/home/hiroppy123/.rbenv/versions/3.4.4/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/erb-5.0.1/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-h4l9kh sitelibdir\=./.gem.20261130-31115-h4l9kh clean
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/erb-5.0.1/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-h4l9kh sitelibdir\=./.gem.20261130-31115-h4l9kh
+compiling escape.c
+linking shared-object erb/escape.so
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/erb-5.0.1/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-h4l9kh sitelibdir\=./.gem.20261130-31115-h4l9kh install
+/usr/bin/install -c -m 0755 escape.so ./.gem.20261130-31115-h4l9kh/erb
+
+current directory: /home/hiroppy123/ダウンロード/household_budget0003_fixed/household_budget0003/vendor/javascript/ruby/3.4.0/gems/erb-5.0.1/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20261130-31115-h4l9kh sitelibdir\=./.gem.20261130-31115-h4l9kh clean

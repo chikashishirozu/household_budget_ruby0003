@@ -1,0 +1,6 @@
+<p>
+  パスワード再設定のリクエストを受け付けました。
+  <%= link_to "こちらのリンク", edit_password_url(@user.password_reset_token) %>
+  から、<%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>以内に再設定してください。
+</p>
+<p>お心当たりがない場合は、このメールを無視してください。</p>

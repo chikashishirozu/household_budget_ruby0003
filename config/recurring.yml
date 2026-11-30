@@ -1,0 +1,6 @@
+# Recurring jobs for Solid Queue (run in production).
+production:
+  prune_sessions:
+    class: PruneSessionsJob
+    queue: default
+    schedule: every day at 4am

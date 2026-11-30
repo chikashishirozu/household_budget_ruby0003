@@ -1,0 +1,23 @@
+alice_food:
+  user: alice
+  name: 食費
+  category_type: food
+  color: "#EF4444"
+  priority: medium
+  is_active: true
+
+alice_salary:
+  user: alice
+  name: 給与
+  category_type: other
+  color: "#10B981"
+  priority: medium
+  is_active: true
+
+bob_food:
+  user: bob
+  name: 食費
+  category_type: food
+  color: "#EF4444"
+  priority: medium
+  is_active: true
