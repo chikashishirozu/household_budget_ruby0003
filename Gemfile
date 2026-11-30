@@ -65,5 +65,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-gem 'chartkick', '~> 5.0'
+gem 'chartkick', '~> 5.3'
 gem 'groupdate'
